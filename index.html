@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <title>Tuk Student Market – Preview</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#16A34A',   // green
+            secondary: '#111111', // black
+            accent: '#FACC15'     // yellow
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .masonry { column-count: 4; column-gap: 1.25rem; }
+    .masonry > * { break-inside: avoid; margin-bottom: 1.25rem; }
+    @media (max-width: 1024px) { .masonry { column-count: 2; } }
+    @media (max-width: 640px)  { .masonry { column-count: 1; } }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+<!-- ========= 1. HEADER ========= -->
+<header class="sticky top-0 z-50 bg-secondary/90 backdrop-blur border-b border-primary">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex items-center gap-4">
+    <div class="flex items-center gap-2">
+      <span class="bg-primary text-white px-3 py-1 rounded-full font-extrabold text-lg">Tuk</span>
+      <span class="text-white font-medium hidden sm:inline">Student Market</span>
+    </div>
+
+    <div class="flex-1 max-w-xl">
+      <input class="w-full px-4 py-2 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-accent"
+             placeholder="Search books, notes, tickets, services…">
+    </div>
+
+    <button class="bg-accent text-secondary px-4 py-2 rounded-full font-semibold text-sm hover:bg-yellow-400">
+      + Sell
+    </button>
+    <button class="bg-white text-secondary px-4 py-2 rounded-full font-semibold text-sm hover:bg-gray-100">
+      Sign In
+    </button>
+  </div>
+</header>
+
+<!-- ========= 2. HERO ========= -->
+<section class="relative bg-gradient-to-br from-primary to-secondary text-white">
+  <div class="max-w-4xl mx-auto px-6 py-20 text-center">
+    <h1 class="text-4xl md:text-6xl font-extrabold mb-4">Buy & Sell on Campus.</h1>
+    <p class="text-lg mb-8 opacity-90">Books, tickets, tutoring, dorm gear — all in one safe place.</p>
+    <div class="flex gap-4 justify-center">
+      <a href="#listings" class="bg-accent text-secondary px-6 py-3 rounded-full font-bold hover:bg-yellow-400">Start Shopping</a>
+      <a href="#" class="border-2 border-white px-6 py-3 rounded-full font-bold hover:bg-white hover:text-secondary">Become a Seller</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========= 3. FILTER BAR ========= -->
+<div class="bg-white border-b sticky top-[65px] z-40 px-4 py-3 shadow-sm">
+  <div class="max-w-7xl mx-auto flex gap-3 overflow-x-auto">
+    <button class="chip bg-primary text-white px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap">All Categories</button>
+    <button class="chip bg-gray-200 px-4 py-2 rounded-full text-sm whitespace-nowrap">Textbooks</button>
+    <button class="chip bg-gray-200 px-4 py-2 rounded-full text-sm whitespace-nowrap">Electronics</button>
+    <button class="chip bg-gray-200 px-4 py-2 rounded-full text-sm whitespace-nowrap">Services</button>
+    <button class="chip bg-gray-200 px-4 py-2 rounded-full text-sm whitespace-nowrap">Tickets</button>
+    <button class="chip bg-gray-200 px-4 py-2 rounded-full text-sm whitespace-nowrap">Under KES 1 000</button>
+  </div>
+</div>
+
+<!-- ========= 4. PRODUCT GRID ========= -->
+<section id="listings" class="max-w-7xl mx-auto px-4 py-8">
+  <div class="masonry text-center text-gray-500">
+    <p>No listings yet. Sign in to add your first item 🚀</p>
+  </div>
+</section>
+
+<!-- ========= 5. FOOTER ========= -->
+<footer class="bg-secondary text-white mt-16">
+  <div class="max-w-7xl mx-auto px-6 py-10 grid md:grid-cols-4 gap-6 text-sm">
+    <div>
+      <span class="font-bold text-lg text-primary">Tuk</span> Student Market
+      <p class="mt-2 opacity-70">Safe. Local.</p>
+    </div>
+    <div>
+      <div class="font-semibold mb-2">Quick links</div>
+      <ul class="space-y-1 opacity-70">
+        <li><a href="#" class="hover:text-primary">How it works</a></li>
+        <li><a href="#" class="hover:text-primary">Trust & Safety</a></li>
+        <li><a href="#" class="hover:text-primary">Become an ambassador</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="font-semibold mb-2">Support</div>
+      <ul class="space-y-1 opacity-70">
+        <li><a href="#" class="hover:text-primary">Help centre</a></li>
+        <li><a href="#" class="hover:text-primary">Contact mods</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="font-semibold mb-2">Made with 💚 at TUK</div>
+      <p class="opacity-70">&copy; <span id="yr"></span> Tuk Student Market</p>
+    </div>
+  </div>
+</footer>
+
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>
+
